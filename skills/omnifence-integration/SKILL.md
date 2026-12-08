@@ -285,7 +285,11 @@ Error handling (full table and a submit helper in `references/submission-errors.
 
 - **Retry later:** `429 RATE_LIMITED` (wait `retry-after`), `500 INTERNAL_ERROR`, and
   `503 SERVICE_UNAVAILABLE` (wait at least `retry-after` when sent, then back off with
-  jitter).
+  jitter). Keep at most 16 moderation requests open at once (accepted jobs
+  waiting for a decision do not count); past that, the API can answer this `503`.
+- **Upload time:** a request that does not arrive in full within 120 seconds gets `408`
+  with no JSON body, and no job is created. Do not retry the same slow upload; send a
+  media URL instead of the file.
 - **Stop and fix:** `400 INVALID_REQUEST` (bad field, text over the limit, private or
   non-HTTP URL), the text batch refusals `400 BATCH_EMPTY`, `400 BATCH_TOO_LARGE`,
   `400 DUPLICATE_ITEM_KEY` and `400 TEXT_TOO_LONG` (nothing was accepted or charged), `401 UNAUTHORIZED`, `402 PAYMENT_REQUIRED` (account out of credit),
