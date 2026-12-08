@@ -33,6 +33,13 @@ values.
 | `PUT`    | `/api/v1/me/custom-categories/{id}`                   | Update a category, or enable/disable it    | `account:config` |
 | `DELETE` | `/api/v1/me/custom-categories/{id}`                   | Delete a category                          | `account:config` |
 
+`generate-prompt` runs a model call, so it has its own budget of **30 calls per account per
+clock hour**, on top of the per-minute rate limit. Past that budget it returns
+`429 RATE_LIMITED` with `retry-after` (the seconds until the next hour) and
+`x-ratelimit-scope: custom-category-generation`. Do not retry it on a short backoff: the
+budget does not come back until the next hour. Do not call it in a loop or from integration
+code at all; it is a drafting aid for a person writing a category.
+
 ```bash
 curl https://api.omnifence.ai/api/v1/me/custom-categories \
   -H "Authorization: Bearer $OMNIFENCE_API_KEY"
