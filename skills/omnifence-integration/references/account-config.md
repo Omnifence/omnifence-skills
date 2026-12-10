@@ -92,7 +92,7 @@ enabled.
 
 | Check                     | Toggleable | Effect on the integration                                                   |
 | ------------------------- | ---------- | --------------------------------------------------------------------------- |
-| AI Adult General          | No         | Always runs on image and video, over the default categories still enabled.  |
+| AI Adult General          | No         | Runs on image and video while any default or custom category is enabled.    |
 | Underage                  | No         | Always runs on image and video. Child-safety checks cannot be switched off. |
 | NSFW label                | Yes        | Off: the check does not run and `nsfw` is absent from the result.           |
 | Text moderation           | Yes        | Off: text jobs pass unchecked.                                              |
@@ -122,6 +122,11 @@ lists child-safety categories — those always run.
   ]
 }
 ```
+
+With every default category off and no enabled custom category, image and video jobs do
+not run AI Adult General at all: only Underage (and NSFW, when on) can act on them, and
+the account is not charged for AI Adult General. Text and audio still run the text check,
+which keeps child-safety categories that cannot be switched off.
 
 Read the IDs from the endpoint; do not hard-code them. A switched-off default category is
 content the account has chosen to allow. If the user expects the integration to block
