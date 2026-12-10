@@ -78,12 +78,12 @@ speech matches it.
 ## Per-account check toggles
 
 `GET /api/v1/me/moderation-config` returns the toggles and a catalogue of the built-in
-toggles (`nsfw` and `text`) with display metadata.
+toggle (`nsfw`) with display metadata.
 
 ```json
 {
   "enabled_categories": { "nsfw": false, "default_<id>": false },
-  "catalogue": { "nsfw": { "label": "…", "description": "…", "icon": "…" }, "text": { "…": "…" } }
+  "catalogue": { "nsfw": { "label": "…", "description": "…", "icon": "…" } }
 }
 ```
 
@@ -95,18 +95,15 @@ enabled.
 | AI Adult General          | No         | Runs on image and video while any default or custom category is enabled.    |
 | Underage                  | No         | Always runs on image and video. Child-safety checks cannot be switched off. |
 | NSFW label                | Yes        | Off: the check does not run and `nsfw` is absent from the result.           |
-| Text moderation           | Yes        | Off: text jobs pass unchecked.                                              |
+| Text moderation           | No         | Always runs on text and audio transcripts. It holds child-safety checks.    |
 | Default policy categories | Yes, each  | Off: that category no longer rejects on the workflows it covers.            |
 
 Check these before you promise the user a behaviour:
 
 - **`nsfw: false`** — do not write code that reads `result.nsfw` as a required field. It is
   absent, not `false`.
-- **`text: false`** — every layer 1 text check becomes a **silent pass**. Enabled custom
-  categories do **not** override the toggle; they are skipped with the rest of the text
-  check. Image, video and audio are unaffected. If the plan includes a text layer and the
-  account has text moderation off, say so at the step 4 checkpoint. The integration is not
-  fail-closed in any useful sense until the user turns it on.
+- **`text`** — no longer a toggle. The API accepts the key and ignores it, and text jobs
+  are always checked. Do not send it, and do not read `catalogue.text`.
 
 ## Default policy categories
 
@@ -134,7 +131,8 @@ something a disabled category covers, say so at the step 4 checkpoint rather tha
 around it in code.
 
 `PUT /api/v1/me/moderation-config` writes the toggles (`account:config` scope). Allowed keys
-are `nsfw`, `text`, and the `default_*` IDs; values are booleans. The body is the complete
+are `nsfw` and the `default_*` IDs; values are booleans. The retired keys `text`,
+`ai_adult_general` and `underage` are accepted and ignored. The body is the complete
 new state, so an omitted key is treated as enabled — a partial PUT silently re-enables
 anything it leaves out.
 
