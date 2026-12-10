@@ -132,8 +132,7 @@ Ask the user to:
 - confirm the layers at each site;
 - say whether any in-house generation path exists that the scan did not find;
 - choose a failure surface at every site marked `MISSING`;
-- confirm the account's moderation configuration matches the plan — a text layer is a
-  silent pass if the account has text moderation switched off, and a default policy
+- confirm the account's moderation configuration matches the plan — a default policy
   category the account switched off no longer rejects (`references/account-config.md`);
 - confirm whether to mint one API key per call site, and how decisions will be received
   (a signed webhook endpoint, or polling). A global webhook URL is set by the account
