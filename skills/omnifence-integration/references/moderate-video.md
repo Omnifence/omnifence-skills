@@ -37,6 +37,11 @@ model does not fetch it, and the job fails with `error_code` `UNSUPPORTED_MEDIA`
 generator uploads to an object store (Google Cloud Storage, S3), set the content type on
 the object at upload.
 
+The 100 MB limit applies to the file. The video model also limits how much decoded video it
+reads in one request, so a clip with many frames at a high resolution (a long 1080p clip,
+for example) can exceed it while the file is under 100 MB. The job then fails with
+`error_code` `UNSUPPORTED_MEDIA`. Submit a shorter clip or a lower-resolution rendition.
+
 ```js
 // submitModeration() is the helper in submission-errors.md. It returns the job ID —
 // including the recovery ID of a 503 SUBMISSION_STATUS_UNKNOWN, flagged by
