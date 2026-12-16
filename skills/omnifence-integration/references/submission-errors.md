@@ -34,7 +34,7 @@ All of them are in `moderate-text-batch.md`.
 `415`, `422`, and a media-size `413` come from a probe of the media URL at submission time
 (video today).
 The same `MEDIA_UNREACHABLE` and `UNSUPPORTED_MEDIA` can also arrive later as the
-`error_code` of a failed job, when the classifier could not fetch or open the media — see
+`error_code` of a failed job, when the classifier could not fetch, open or decode the media — see
 `polling.md`.
 
 ## `503 SUBMISSION_STATUS_UNKNOWN`
